@@ -1,0 +1,1742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH TITANS | Road Safety Management</title>
+<meta name="theme-color" content="#05080d">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05080d;
+  --panel:#101720;
+  --silver:#dceafa;
+  --muted:#99aaba;
+  --line:rgba(194,220,244,.17);
+  --blue:#9ec7e9;
+  --green:#9de5c2;
+  --red:#ff9b9b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(ellipse at 12% 10%,#38557242,transparent 40%),
+    radial-gradient(ellipse at 85% 65%,#536c8420,transparent 40%),
+    linear-gradient(130deg,#05080d,#0c1420,#05080d);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+section{padding:90px 8%;position:relative}
+.glass{
+  background:linear-gradient(135deg,#ffffff12,#ffffff04);
+  border:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  box-shadow:0 20px 60px #0005,inset 0 1px #ffffff12;
+}
+.label{
+  color:#a9c7e2;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:15px;
+}
+.heading{
+  font-family:Orbitron;
+  font-size:clamp(26px,4vw,43px);
+  line-height:1.3;
+}
+.heading span{
+  background:linear-gradient(100deg,#8098ad,#fff,#9ebbd5);
+  background-size:200%;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:shine 5s linear infinite;
+}
+.description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:680px;
+  margin-top:14px;
+}
+@keyframes shine{to{background-position:200%}}
+@keyframes float{
+  50%{transform:translateY(-18px) rotate(5deg)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{
+  50%{opacity:.4;transform:scale(1.12)}
+}
+@keyframes wave{
+  0%,100%{transform:scaleY(.3)}
+  50%{transform:scaleY(1)}
+}
+@keyframes glow{
+  50%{box-shadow:0 0 35px #a4d6ff50}
+}
+@keyframes slideCar{
+  0%{transform:translateX(-145px)}
+  48%{transform:translateX(-20px)}
+  56%{transform:translateX(-20px)}
+  100%{transform:translateX(-145px)}
+}
+@keyframes slideCar2{
+  0%{transform:translateX(145px)}
+  48%{transform:translateX(20px)}
+  56%{transform:translateX(20px)}
+  100%{transform:translateX(145px)}
+}
+@keyframes trainMove{
+  0%{transform:translateX(-170px)}
+  45%{transform:translateX(20px)}
+  60%{transform:translateX(20px)}
+  100%{transform:translateX(-170px)}
+}
+@keyframes roadFlash{
+  0%,40%,100%{opacity:0}
+  45%,70%{opacity:1}
+}
+@keyframes helmetFlash{
+  0%,45%,100%{opacity:0}
+  50%,85%{opacity:1}
+}
+@keyframes scan{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(300%)}
+}
+@keyframes introBurst{
+  0%{transform:scale(.1);opacity:0}
+  30%{opacity:1}
+  100%{transform:scale(5);opacity:0}
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  background:#03060a;
+  overflow:hidden;
+  transition:opacity 1s,visibility 1s;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(#a9c9e015 1px,transparent 1px),
+    linear-gradient(90deg,#a9c9e015 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.intro-ring{
+  position:absolute;
+  width:270px;
+  height:270px;
+  border:1px solid #c9e8ff44;
+  border-radius:50%;
+  animation:spin 8s linear infinite;
+}
+.intro-ring:before,.intro-ring:after{
+  content:"";
+  position:absolute;
+  inset:35px;
+  border:1px dashed #c9e8ff55;
+  border-radius:50%;
+}
+.intro-ring:after{inset:75px;border-style:solid}
+.intro-core{
+  position:absolute;
+  width:35px;
+  height:35px;
+  background:#eaf7ff;
+  border-radius:50%;
+  box-shadow:0 0 60px 30px #8bc9ff66;
+  animation:introBurst 2s ease-out infinite;
+}
+.intro-content{text-align:center;z-index:2}
+.intro-content h1{
+  font-family:Orbitron;
+  font-size:clamp(30px,7vw,70px);
+  letter-spacing:4px;
+  margin-top:25px;
+  background:linear-gradient(100deg,#839ab0,#fff,#a5c2db);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.intro-content p{
+  color:#9aafc4;
+  font-size:10px;
+  letter-spacing:5px;
+  margin-top:15px;
+}
+.intro-loader{
+  width:180px;
+  height:2px;
+  background:#263747;
+  margin:35px auto;
+  overflow:hidden;
+}
+.intro-loader:after{
+  content:"";
+  display:block;
+  height:100%;
+  background:white;
+  animation:load 3s forwards;
+}
+@keyframes load{to{width:100%}}
+
+/* BACKGROUND */
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+.orb{
+  position:fixed;
+  z-index:-1;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff,#9ec8e833 40%,transparent 70%);
+  box-shadow:0 0 30px #9cc9ef20;
+  animation:float 8s ease-in-out infinite;
+  pointer-events:none;
+}
+.orb.a{top:22%;left:3%}
+.orb.b{top:60%;right:5%;width:35px;height:35px;animation-delay:-3s}
+.orb.c{top:12%;right:20%;width:20px;height:20px;animation-delay:-5s}
+
+/* NAVIGATION */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#05080de8;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  font-family:Orbitron;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(100deg,#829bb3,#fff);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{
+  color:#bdcbd8;
+  font-size:10px;
+  transition:.3s;
+}
+.nav-links a:hover{color:white}
+.nav-links .nav-cta{
+  border:1px solid #819ab1;
+  padding:10px 15px;
+  border-radius:25px;
+}
+.menu{
+  display:none;
+  border:0;
+  background:none;
+  color:white;
+  font-size:25px;
+}
+
+/* HERO */
+.hero{
+  min-height:85vh;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+  padding-top:65px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:10px 15px;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#dceafa;
+  background:#ffffff08;
+}
+.pill-dot{
+  width:7px;height:7px;
+  background:#bfe5ff;
+  border-radius:50%;
+  box-shadow:0 0 12px #a8dcff;
+}
+.hero h1{
+  font-family:Orbitron;
+  font-size:clamp(42px,7vw,77px);
+  line-height:1.1;
+  letter-spacing:-3px;
+  margin:28px 0;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#788da3,#fff,#9cb8d2);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  background-size:200%;
+  animation:shine 5s linear infinite;
+}
+.hero p{
+  max-width:550px;
+  color:#aab8c7;
+  font-size:14px;
+  line-height:1.9;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  padding:14px 21px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #9bbbd933}
+.btn.primary{
+  background:linear-gradient(110deg,#eaf4ff,#91a7bb);
+  color:#080c11;
+  border:0;
+}
+.btn.secondary{
+  border:1px solid #75889b;
+  color:#dce7f2;
+  background:transparent;
+}
+.stats{display:flex;gap:35px;margin-top:45px}
+.stat strong{font-family:Orbitron;font-size:24px}
+.stat small{
+  display:block;
+  color:#8795a3;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:6px;
+}
+.hero-art{
+  min-height:430px;
+  border-radius:20px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.hero-art:before{
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  border:1px solid #c9e4ff33;
+  border-radius:50%;
+  box-shadow:0 0 90px #9dcaff12,inset 0 0 60px #9dcaff10;
+  animation:spin 25s linear infinite;
+}
+.hero-art:after{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  border:1px dashed #d1e5f533;
+  border-radius:50%;
+  animation:spin 18s linear infinite reverse;
+}
+.hero-art img{
+  z-index:2;
+  position:relative;
+  width:75%;
+  max-height:360px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 30px #9bc7ef44);
+  animation:float 6s ease-in-out infinite;
+}
+.art-caption{
+  position:absolute;
+  bottom:20px;
+  left:22px;
+  z-index:3;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#d9e7f5;
+}
+
+/* COMMON GRID */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.card{
+  border-radius:14px;
+  padding:26px;
+  transition:.35s;
+}
+.card:hover{transform:translateY(-7px);border-color:#a9c7e2}
+.card-icon{
+  width:58px;height:58px;
+  display:grid;place-items:center;
+  border:1px solid #718ba3;
+  border-radius:13px;
+  font-size:27px;
+  background:linear-gradient(135deg,#34485b,#10151c);
+  margin:23px 0;
+}
+.card h3{font-family:Orbitron;font-size:14px;line-height:1.5}
+.card p{font-size:12px;color:#9eabb8;line-height:1.9;margin-top:12px}
+.card small{display:block;color:#cfe3f4;font-size:9px;letter-spacing:2px;margin-top:20px}
+
+/* SIMULATIONS */
+.sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.sim-card{border-radius:14px;overflow:hidden}
+.sim-number{
+  padding:20px 20px 0;
+  color:#9fb9d0;
+  font-size:9px;
+  letter-spacing:3px;
+}
+.scene{
+  height:195px;
+  margin:18px 15px 0;
+  border-radius:9px;
+  overflow:hidden;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(180deg,#192a3b,#101722);
+  border:1px solid #526b831e;
+}
+.scene:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;height:45px;top:-50px;
+  background:linear-gradient(transparent,#b9dfff22,transparent);
+  animation:scan 4s linear infinite;
+  pointer-events:none;
+}
+.road-scene{
+  background:linear-gradient(#263a4e 0 43%,#202a34 43% 100%);
+}
+.road{
+  position:absolute;
+  width:100%;
+  height:65px;
+  bottom:15px;
+  background:#252c35;
+  border-top:2px solid #718092;
+  border-bottom:2px solid #718092;
+}
+.road:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:30px;
+  border-top:2px dashed #d5e0eb;
+}
+.car{
+  position:absolute;
+  z-index:2;
+  font-size:38px;
+  bottom:66px;
+  filter:drop-shadow(0 4px 8px #0008);
+}
+.car.left{left:5px;animation:slideCar 5s infinite}
+.car.right{right:5px;animation:slideCar2 5s infinite}
+.impact{
+  position:absolute;
+  z-index:3;
+  font-size:28px;
+  animation:roadFlash 5s infinite;
+}
+.scene-alert{
+  position:absolute;
+  bottom:12px;
+  z-index:4;
+  font-size:8px;
+  letter-spacing:2px;
+  padding:7px 10px;
+  background:#ffca7a20;
+  color:#ffe2ae;
+  border:1px solid #ffca7a55;
+  border-radius:20px;
+  animation:pulse 1.2s infinite;
+}
+
+/* TRAIN SIM */
+.train-scene{
+  background:linear-gradient(#172b3e,#17212a 60%,#282f36 60%);
+}
+.train-track{
+  position:absolute;
+  bottom:36px;
+  width:100%;
+  height:12px;
+  border-top:4px solid #9ba9b6;
+  border-bottom:4px solid #9ba9b6;
+}
+.train-track:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:-15px;
+  height:35px;
+  background:repeating-linear-gradient(90deg,transparent 0 18px,#8896a4 18px 23px);
+  opacity:.7;
+}
+.train-emoji{
+  position:absolute;
+  bottom:52px;
+  left:0;
+  font-size:53px;
+  z-index:2;
+  animation:trainMove 6s infinite;
+}
+.animal-emoji{
+  position:absolute;
+  bottom:55px;
+  right:24px;
+  font-size:32px;
+  z-index:3;
+  animation:pulse 2s infinite;
+}
+.train-warning{
+  position:absolute;
+  top:20px;
+  font-size:22px;
+  animation:roadFlash 6s infinite;
+}
+
+/* HELMET SIM */
+.helmet-scene{
+  background:linear-gradient(#263c52,#121b25);
+}
+.rider-emoji{
+  position:absolute;
+  font-size:68px;
+  animation:float 3s ease-in-out infinite;
+}
+.helmet-lock{
+  position:absolute;
+  top:15px;right:15px;
+  font-size:27px;
+  animation:helmetFlash 4s infinite;
+}
+.helmet-warning{
+  position:absolute;
+  bottom:15px;
+  z-index:2;
+  background:#ff7b7b20;
+  color:#ffb2b2;
+  border:1px solid #ff9c9c66;
+  border-radius:20px;
+  padding:8px 12px;
+  font-size:8px;
+  letter-spacing:2px;
+  animation:pulse 1.3s infinite;
+}
+.sim-card h3{font-family:Orbitron;font-size:13px;padding:20px 20px 0}
+.sim-card p{font-size:11px;color:#a0afbd;line-height:1.8;padding:12px 20px 0}
+.sim-status{
+  display:block;
+  font-size:9px;
+  color:#a8e7c7;
+  letter-spacing:1px;
+  padding:18px 20px 23px;
+}
+
+/* VOICE ASSISTANT */
+.assistant{
+  max-width:900px;
+  margin:38px auto 0;
+  padding:30px;
+  border-radius:18px;
+  position:relative;
+  overflow:hidden;
+}
+.assistant:before{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:-150px;top:-170px;
+  border:1px solid #c7e6ff2b;
+  border-radius:50%;
+  box-shadow:0 0 60px #a8d8ff16;
+}
+.assistant-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.assistant-kicker{font-size:9px;letter-spacing:3px;color:#b9d2e9}
+.assistant h3{font-family:Orbitron;font-size:clamp(20px,4vw,29px);margin-top:13px}
+.assistant h3 span{color:#9bb7d1}
+.assistant-sub{font-size:12px;color:#9aa8b7;line-height:1.8;margin-top:10px}
+.robot{
+  width:75px;height:75px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:37px;
+  background:radial-gradient(circle,#526d87,#111821);
+  border:1px solid #94b6d4;
+  box-shadow:0 0 35px #9acaff30;
+  animation:glow 3s infinite;
+}
+.language-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+.lang{
+  border:1px solid #465b70;
+  background:#0a1017;
+  color:#b8c9d9;
+  padding:10px 16px;
+  border-radius:5px;
+  font-size:10px;
+}
+.lang.active,.lang:hover{
+  color:#080c11;
+  background:linear-gradient(110deg,#e8f4ff,#8da8c1);
+}
+.assistant-display{
+  margin-top:22px;
+  padding:20px;
+  min-height:100px;
+  border:1px solid #354657;
+  border-radius:9px;
+  background:#070c12;
+  color:#d1dce8;
+  font-size:13px;
+  line-height:1.9;
+}
+.assistant-status{
+  text-align:center;
+  margin-top:18px;
+  color:#c5d9ec;
+  font-size:9px;
+  letter-spacing:3px;
+}
+.wave{
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.wave i{
+  display:block;
+  width:4px;
+  height:18px;
+  border-radius:5px;
+  background:linear-gradient(#fff,#799dbd);
+  transform:scaleY(.3);
+}
+.wave.playing i{animation:wave .7s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.1s}
+.wave i:nth-child(3n){animation-delay:.2s}
+.wave i:nth-child(4n){animation-delay:.3s}
+.assistant-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.assistant-btn{
+  border:1px solid #627c94;
+  background:#131e29;
+  color:#e3effa;
+  padding:12px 17px;
+  border-radius:5px;
+  font-size:10px;
+}
+.assistant-btn.primary{
+  background:linear-gradient(110deg,#e8f4ff,#8da8c1);
+  color:#07101a;
+  border:0;
+}
+.voice-commands{
+  margin-top:20px;
+  padding:16px;
+  border-radius:8px;
+  background:#ffffff06;
+  color:#9eb1c3;
+  font-size:11px;
+  line-height:2;
+}
+.voice-commands strong{color:#e4f1fc}
+.voice-input-row{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.voice-input-row input{
+  flex:1;min-width:160px;
+  background:#080d14;
+  color:white;
+  border:1px solid #42576b;
+  border-radius:5px;
+  padding:12px;
+  outline:none;
+}
+.voice-input-row button{
+  padding:12px 16px;
+  background:#d9eafa;
+  color:#07101a;
+  border:0;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+/* TEAM */
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.member{
+  padding:25px 12px;
+  text-align:center;
+  border-radius:12px;
+  transition:.4s;
+}
+.member:hover{transform:translateY(-8px);border-color:#b4cde4}
+.avatar{
+  width:72px;height:72px;
+  border-radius:50%;
+  margin:0 auto 15px;
+  display:grid;
+  place-items:center;
+  font-family:Orbitron;
+  font-size:20px;
+  background:radial-gradient(circle at 30% 20%,#536a80,#111720 70%);
+  border:1px solid #8098ae;
+  box-shadow:0 0 25px #9cc9ef22;
+}
+.member h3{font-size:13px;letter-spacing:.4px}
+.member p{font-size:9px;color:#9aa9b8;letter-spacing:2px;margin-top:8px}
+.captain{
+  grid-column:span 2;
+  background:linear-gradient(130deg,#c4d9ed25,#ffffff04);
+  border:1px solid #d5e8f566;
+  box-shadow:0 0 45px #b6d7f01b,inset 0 0 30px #d6e9fa0b;
+}
+.captain .avatar{
+  width:90px;height:90px;
+  font-size:25px;
+  border:2px solid #d9e9f8;
+}
+.captain h3{
+  font-family:Orbitron;
+  font-size:clamp(17px,2vw,23px);
+  font-weight:900;
+  letter-spacing:1px;
+  background:linear-gradient(100deg,#8297aa,#fff,#a3b9cd);
+  background-size:200%;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:shine 3s linear infinite;
+}
+.captain p{color:#dceafa}
+.captain-tag{font-size:8px;letter-spacing:3px;color:#e5f1fc;margin-bottom:13px}
+
+/* RATINGS */
+.rating-layout{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:20px;
+  margin-top:38px;
+}
+.rating-form,.rating-dashboard{padding:25px;border-radius:12px}
+.rating-form h3,.rating-dashboard h3{font-family:Orbitron;font-size:15px;margin-bottom:22px}
+.field{margin-bottom:15px}
+.field label{
+  display:block;
+  color:#aab9c8;
+  font-size:10px;
+  margin-bottom:8px;
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:12px;
+  border-radius:5px;
+  border:1px solid #40566c;
+  background:#080e15;
+  color:white;
+  outline:none;
+}
+.field textarea{min-height:90px;resize:vertical}
+.stars{display:flex;gap:8px}
+.star{
+  border:0;background:none;
+  font-size:26px;
+  color:#586675;
+  padding:0;
+}
+.star.active{color:#ffd779}
+.rating-submit{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:5px;
+  background:linear-gradient(110deg,#e8f4ff,#8da8c1);
+  color:#07101a;
+  font-size:10px;
+  font-weight:900;
+}
+.dashboard-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+.dash-stat{
+  background:#ffffff08;
+  border:1px solid var(--line);
+  padding:14px 8px;
+  text-align:center;
+  border-radius:8px;
+}
+.dash-stat strong{font-family:Orbitron;font-size:20px}
+.dash-stat small{display:block;font-size:8px;color:#9daebf;margin-top:5px}
+.dash-tools{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.dash-tools input,.dash-tools select{
+  min-width:0;
+  flex:1;
+  background:#080e15;
+  color:white;
+  border:1px solid #40566c;
+  border-radius:5px;
+  padding:10px;
+  font-size:10px;
+}
+.export{
+  border:1px solid #7994ac;
+  background:#152231;
+  color:white;
+  padding:10px;
+  border-radius:5px;
+  font-size:9px;
+}
+.rating-list{max-height:330px;overflow:auto}
+.rating-item{
+  border-bottom:1px solid var(--line);
+  padding:13px 0;
+}
+.rating-item strong{font-size:12px}
+.rating-item small{color:#9caebe;font-size:9px}
+.rating-item p{color:#b8c6d3;font-size:11px;line-height:1.7;margin-top:7px}
+.rating-empty{font-size:11px;color:#9caebe;padding:20px 0}
+
+/* FOOTER */
+footer{
+  padding:35px 8%;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:#8294a6;
+  font-size:10px;
+  letter-spacing:1px;
+}
+footer strong{color:#e0edf8;font-family:Orbitron}
+.top-btn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:50;
+  width:42px;height:42px;
+  border:1px solid #6f8aa4;
+  border-radius:50%;
+  background:#101a26;
+  color:white;
+  font-size:18px;
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:340px}
+  .grid-3,.sim-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .rating-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:70px 6%}
+  nav{padding:15px 6%}
+  .menu{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;right:0;
+    padding:20px;
+    background:#080d14;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-links.open{display:flex}
+  .hero{padding-top:55px;min-height:auto}
+  .hero h1{letter-spacing:-2px}
+  .hero-art{min-height:280px}
+  .stats{gap:20px}
+  .stat strong{font-size:19px}
+  .grid-3,.sim-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .captain{grid-column:span 2}
+  .assistant{padding:20px}
+  .assistant-head{align-items:flex-start}
+  .robot{width:57px;height:57px;font-size:27px}
+  .dashboard-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-grid"></div>
+  <div class="intro-ring"></div>
+  <div class="intro-core"></div>
+  <div class="intro-content">
+    <div style="font-size:10px;letter-spacing:6px;color:#a9c6df">PRESENTING A SMARTER FUTURE</div>
+    <h1>TECH TITANS</h1>
+    <p>ROAD SAFETY MANAGEMENT SYSTEM</p>
+    <div class="intro-loader"></div>
+    <div style="font-size:9px;color:#8298ae;letter-spacing:3px">INITIALIZING PROJECT...</div>
+  </div>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="orb c"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="brand" href="#home">TECH TITANS.</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#simulations">SIMULATIONS</a>
+    <a href="#assistant">VOICE AI</a>
+    <a href="#team">TEAM</a>
+    <a href="#rating" class="nav-cta">RATE US</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="pill"><span class="pill-dot"></span> SMART TECHNOLOGY • SAFER TOMORROW</div>
+    <h1>ROAD<br><span>SAFETY</span><br>REDEFINED.</h1>
+    <p>
+      We are Tech Titans. Our project brings together three smart
+      prevention concepts designed to identify road and railway risks,
+      provide warnings and demonstrate safer transportation through technology.
+    </p>
+    <div class="actions">
+      <a href="#projects" class="btn primary">EXPLORE OUR PROJECTS ↗</a>
+      <a href="#assistant" class="btn secondary">MEET OUR VOICE ASSISTANT</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>03</strong><small>SAFETY SYSTEMS</small></div>
+      <div class="stat"><strong>07</strong><small>TEAM MEMBERS</small></div>
+      <div class="stat"><strong>01</strong><small>SHARED MISSION</small></div>
+    </div>
+  </div>
+  <div class="hero-art glass">
+    <img src="itachi.webp" alt="Itachi Uchiha project artwork"
+      onerror="this.style.display='none';document.getElementById('artFallback').style.display='grid'">
+    <div id="artFallback" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;color:#b5c9dd;font-family:Orbitron">
+      <div style="font-size:65px">◈</div>
+      <div>TECH TITANS</div>
+      <small style="font-size:9px;margin-top:10px">PROJECT VISUAL</small>
+    </div>
+    <div class="art-caption">TECH TITANS / SYSTEM CORE</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="label">OUR THREE PREVENTION SYSTEMS</div>
+  <h2 class="heading">ONE MISSION. <span>THREE INNOVATIONS.</span></h2>
+  <p class="description">
+    Each module addresses a different safety challenge.
+    Together, they demonstrate how sensors, detection and alerts can support safer travel.
+  </p>
+
+  <div class="grid-3">
+    <article class="card glass">
+      <div class="card-icon">🚆</div>
+      <div class="label">SYSTEM 01</div>
+      <h3>AUTOMATIC TRAIN SAFETY</h3>
+      <p>
+        A sensor-based concept designed to detect an obstacle
+        near a railway track and trigger a warning and braking response
+        in the demonstration model.
+      </p>
+      <small>DETECT • ALERT • RESPOND</small>
+    </article>
+    <article class="card glass">
+      <div class="card-icon">🚗</div>
+      <div class="label">SYSTEM 02</div>
+      <h3>SMART U-TURN PREVENTION</h3>
+      <p>
+        A detection concept that identifies possible vehicle
+        collision risks around U-turn areas and alerts road users.
+      </p>
+      <small>SCAN • WARN • PREVENT</small>
+    </article>
+    <article class="card glass">
+      <div class="card-icon">🏍️</div>
+      <div class="label">SYSTEM 03</div>
+      <h3>SMART HELMET DETECTION</h3>
+      <p>
+        A helmet-checking concept that allows the bike model
+        to start only when the helmet requirement is satisfied.
+      </p>
+      <small>CHECK • VERIFY • PROTECT</small>
+    </article>
+  </div>
+</section>
+
+<!-- ANIMATED SIMULATIONS -->
+<section id="simulations">
+  <div class="label">VISUAL SAFETY LAB</div>
+  <h2 class="heading">SEE THE RISK. <span>STOP THE DANGER.</span></h2>
+  <p class="description">
+    These animated demonstrations explain what each system is
+    designed to prevent. They are visual simulations, not live sensor data.
+  </p>
+
+  <div class="sim-grid">
+
+    <!-- U TURN -->
+    <article class="sim-card glass">
+      <div class="sim-number">01 / U-TURN SAFETY</div>
+      <div class="scene road-scene">
+        <div class="road"></div>
+        <div class="car left">🚙</div>
+        <div class="car right">🚗</div>
+        <div class="impact">⚠️</div>
+        <div class="scene-alert">COLLISION RISK DETECTED</div>
+      </div>
+      <h3>SMART U-TURN PREVENTION</h3>
+      <p>
+        Two vehicles approach a turning point. The warning activates
+        before they reach each other, and the demonstration shows them stopping.
+      </p>
+      <span class="sim-status">● WARNING & STOP RESPONSE SIMULATED</span>
+    </article>
+
+    <!-- TRAIN -->
+    <article class="sim-card glass">
+      <div class="sim-number">02 / RAILWAY SAFETY</div>
+      <div class="scene train-scene">
+        <div class="train-track"></div>
+        <div class="train-emoji">🚆</div>
+        <div class="animal-emoji">🐕</div>
+        <div class="train-warning">⚠️</div>
+        <div class="scene-alert">OBSTACLE DETECTED</div>
+      </div>
+      <h3>AUTOMATIC TRAIN SAFETY</h3>
+      <p>
+        An animal is shown near the track. The detection warning activates
+        and the train animation slows down before reaching the obstacle.
+      </p>
+      <span class="sim-status">● BRAKING RESPONSE SIMULATED</span>
+    </article>
+
+    <!-- HELMET -->
+    <article class="sim-card glass">
+      <div class="sim-number">03 / HELMET SAFETY</div>
+      <div class="scene helmet-scene">
+        <div class="rider-emoji">🏍️</div>
+        <div class="helmet-lock">🔒</div>
+        <div class="helmet-warning">HELMET NOT DETECTED</div>
+      </div>
+      <h3>SMART HELMET DETECTION</h3>
+      <p>
+        The system detects that the helmet requirement is not met.
+        The bike model stays locked until the helmet is detected.
+      </p>
+      <span class="sim-status">● ENGINE LOCK SIMULATED</span>
+    </article>
+  </div>
+</section>
+
+<!-- VOICE ASSISTANT -->
+<section id="assistant">
+  <div class="label">INTERACTIVE PROJECT GUIDE</div>
+  <h2 class="heading">MEET YOUR <span>VOICE ASSISTANT.</span></h2>
+  <p class="description">
+    Select your language, listen to the project explanation,
+    or ask a question using your microphone.
+  </p>
+
+  <div class="assistant glass">
+    <div class="assistant-head">
+      <div>
+        <div class="assistant-kicker">TECH TITANS / AI GUIDE</div>
+        <h3>HELLO, I'M <span>TITAN AI.</span></h3>
+        <p class="assistant-sub">
+          Your interactive guide to our three road-safety prevention systems.
+        </p>
+      </div>
+      <div class="robot">🤖</div>
+    </div>
+
+    <div class="language-row">
+      <button class="lang active" data-lang="en">ENGLISH</button>
+      <button class="lang" data-lang="hi">हिन्दी</button>
+      <button class="lang" data-lang="mix">HINGLISH</button>
+    </div>
+
+    <div class="assistant-display" id="voiceText">
+      Welcome to Tech Titans. Select a language and press Speak to hear our project presentation.
+    </div>
+
+    <div class="wave" id="voiceWave">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="assistant-status" id="voiceStatus">● ASSISTANT READY</div>
+
+    <div class="assistant-controls">
+      <button class="assistant-btn primary" id="speakBtn">▶ SPEAK</button>
+      <button class="assistant-btn" id="pauseBtn">Ⅱ PAUSE</button>
+      <button class="assistant-btn" id="resumeBtn">▶ RESUME</button>
+      <button class="assistant-btn" id="stopBtn">■ STOP</button>
+      <button class="assistant-btn" id="replayBtn">↻ REPLAY</button>
+    </div>
+
+    <div class="voice-commands">
+      <strong>VOICE QUESTIONS YOU CAN TRY:</strong><br>
+      "What is Tech Titans?"<br>
+      "Explain train safety."<br>
+      "What is U-turn prevention?"<br>
+      "Explain helmet detection."<br>
+      "Who is the captain?"<br>
+      "How many systems are there?"
+    </div>
+
+    <div class="voice-input-row">
+      <input id="questionInput" type="text" placeholder="Type a question for Titan AI...">
+      <button id="askBtn">ASK TITAN AI</button>
+      <button id="listenBtn">🎤 SPEAK QUESTION</button>
+    </div>
+    <p style="font-size:10px;color:#8799aa;line-height:1.7;margin-top:12px">
+      Voice recognition availability depends on your browser. Chrome is recommended.
+      Speech playback uses your device's available voices.
+    </p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="label">THE PEOPLE BEHIND THE PROJECT</div>
+  <h2 class="heading">MEET THE <span>TECH TITANS.</span></h2>
+  <p class="description">
+    Seven members. One team. One shared goal: a safer tomorrow.
+  </p>
+
+  <div class="team-grid">
+    <article class="member captain glass">
+      <div class="captain-tag">★ PROJECT CAPTAIN ★</div>
+      <div class="avatar">AH</div>
+      <h3>ARIZ HUSSAIN</h3>
+      <p>CAPTAIN / TEAM LEADER</p>
+    </article>
+
+    <article class="member glass">
+      <div class="avatar">YA</div>
+      <h3>YASIN NEHAL</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+    <article class="member glass">
+      <div class="avatar">AH</div>
+      <h3>ABID HUSSAIN</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+    <article class="member glass">
+      <div class="avatar">SA</div>
+      <h3>SALMAN ANSARI</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+    <article class="member glass">
+      <div class="avatar">MA</div>
+      <h3>MOAZZAM ALAM</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+    <article class="member glass">
+      <div class="avatar">AS</div>
+      <h3>ARHAM SHAMSAD</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+    <article class="member glass">
+      <div class="avatar">SR</div>
+      <h3>SHAANUR RAHMAN</h3>
+      <p>TEAM MEMBER</p>
+    </article>
+  </div>
+</section>
+
+<!-- RATINGS -->
+<section id="rating">
+  <div class="label">JUDGE & VISITOR FEEDBACK</div>
+  <h2 class="heading">YOUR FEEDBACK. <span>OUR IMPROVEMENT.</span></h2>
+  <p class="description">
+    Share your experience of our project. Your rating is saved
+    in this browser on this device.
+  </p>
+
+  <div class="rating-layout">
+    <form class="rating-form glass" id="ratingForm">
+      <h3>RATE OUR PROJECT</h3>
+      <div class="field">
+        <label for="visitorName">YOUR NAME</label>
+        <input id="visitorName" type="text" placeholder="Enter your name" required maxlength="50">
+      </div>
+      <div class="field">
+        <label for="visitorRole">YOU ARE A</label>
+        <select id="visitorRole" required>
+          <option value="">Select category</option>
+          <option>Teacher</option>
+          <option>Judge</option>
+          <option>Student</option>
+          <option>Parent</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>SELECT YOUR RATING</label>
+        <div class="stars" id="starButtons">
+          <button class="star" type="button" data-star="1">★</button>
+          <button class="star" type="button" data-star="2">★</button>
+          <button class="star" type="button" data-star="3">★</button>
+          <button class="star" type="button" data-star="4">★</button>
+          <button class="star" type="button" data-star="5">★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="visitorFeedback">YOUR FEEDBACK</label>
+        <textarea id="visitorFeedback" placeholder="Write your feedback..." maxlength="500"></textarea>
+      </div>
+      <button class="rating-submit" type="submit">SUBMIT RATING ↗</button>
+      <p id="formMessage" style="font-size:10px;color:#a8e7c7;margin-top:12px"></p>
+    </form>
+
+    <div class="rating-dashboard glass">
+      <h3>FEEDBACK DASHBOARD</h3>
+      <div class="dashboard-stats">
+        <div class="dash-stat"><strong id="averageRating">0.0</strong><small>AVERAGE</small></div>
+        <div class="dash-stat"><strong id="totalRatings">0</strong><small>TOTAL RATINGS</small></div>
+        <div class="dash-stat"><strong id="fiveStar">0</strong><small>5 STAR</small></div>
+      </div>
+      <div class="dash-tools">
+        <input id="searchRatings" placeholder="Search feedback...">
+        <select id="filterRatings">
+          <option value="All">All categories</option>
+          <option>Teacher</option>
+          <option>Judge</option>
+          <option>Student</option>
+          <option>Parent</option>
+          <option>Other</option>
+        </select>
+        <button class="export" id="exportBtn">EXPORT CSV</button>
+      </div>
+      <div class="rating-list" id="ratingList">
+        <div class="rating-empty">No ratings submitted yet.</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:10px;color:#8294a6;margin-top:15px">
+    Privacy note: Ratings are stored locally using this browser's localStorage.
+    They are not automatically shared with other visitors or devices.
+  </p>
+</section>
+
+<footer>
+  <strong>TECH TITANS.</strong>
+  <p style="margin-top:12px">DETECT • ALERT • PREVENT</p>
+  <p style="margin-top:10px">ROAD SAFETY MANAGEMENT PROJECT</p>
+  <p style="margin-top:12px">© 2026 TECH TITANS. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+/* INTRO */
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("intro").classList.add("hide");
+  },3100);
+});
+
+/* NAVIGATION */
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>navLinks.classList.remove("open"));
+});
+
+/* PARTICLE BACKGROUND */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  particles=Array.from({length:65},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*2+0.4,
+    speed:Math.random()*.35+.1,
+    alpha:Math.random()*.5+.15
+  }));
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.y-=p.speed;
+    if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(190,220,245,${p.alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+resizeCanvas();
+drawParticles();
+window.addEventListener("resize",resizeCanvas);
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting)entry.target.classList.add("show");
+  });
+},{threshold:.08});
+document.querySelectorAll(".card,.sim-card,.member,.assistant,.rating-form,.rating-dashboard").forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+});
+
+/* BACK TO TOP */
+document.getElementById("topBtn").addEventListener("click",()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* TITAN AI - TEXT TO SPEECH */
+const speechText={
+  en:`Welcome to Tech Titans. We are presenting our Road Safety Management project.
+  Our project contains three prevention systems.
+  First, Automatic Train Safety. This concept detects an obstacle near a railway track
+  and triggers a warning and braking response in our model.
+  Second, Smart U-turn Prevention. This concept detects possible collision risks
+  between vehicles near a U-turn and provides a warning.
+  Third, Smart Helmet Detection. This system checks whether the rider is wearing a helmet.
+  If the helmet is not detected, our bike model remains locked.
+  Our goal is to demonstrate how technology can support safer transportation.
+  Our motto is Detect, Alert and Prevent.
+  Thank you for visiting Tech Titans.`,
+
+  hi:`टेक टाइटन्स में आपका स्वागत है।
+  हम अपना रोड सेफ्टी मैनेजमेंट प्रोजेक्ट प्रस्तुत कर रहे हैं।
+  हमारे प्रोजेक्ट में तीन सुरक्षा सिस्टम हैं।
+  पहला है ऑटोमैटिक ट्रेन सेफ्टी। यह सिस्टम रेलवे ट्रैक के पास किसी रुकावट को पहचानने
+  और चेतावनी देने का कॉन्सेप्ट दिखाता है।
+  दूसरा है स्मार्ट यू टर्न प्रिवेंशन। यह यू टर्न के पास गाड़ियों के बीच संभावित टक्कर
+  के खतरे को पहचानने और चेतावनी देने के लिए बनाया गया है।
+  तीसरा है स्मार्ट हेलमेट डिटेक्शन। यह जांचता है कि बाइक चलाने वाले ने हेलमेट पहना है या नहीं।
+  हेलमेट नहीं होने पर हमारा बाइक मॉडल लॉक रहता है।
+  हमारा उद्देश्य टेक्नोलॉजी की मदद से सुरक्षित यातायात को बढ़ावा देना है।
+  हमारा संदेश है: पहचानो, चेतावनी दो और बचाव करो। धन्यवाद।`,
+
+  mix:`Welcome to Tech Titans. Hamara project hai Road Safety Management.
+  Is project mein three prevention systems hain.
+  First, Automatic Train Safety. Ye system railway track ke paas obstacle detect
+  karke warning aur braking response demonstrate karta hai.
+  Second, Smart U-turn Prevention. Ye U-turn ke paas vehicles ke collision risk
+  ko detect karke road users ko alert karta hai.
+  Third, Smart Helmet Detection. Ye check karta hai ki rider ne helmet pehna hai ya nahi.
+  Agar helmet detect nahi hota, toh bike model start nahi hota.
+  Hamara goal hai technology ki madad se safer transportation ko promote karna.
+  Hamara motto hai Detect, Alert and Prevent. Thank you.`
+};
+
+let currentLanguage="en";
+let lastSpokenText="";
+const voiceText=document.getElementById("voiceText");
+const voiceStatus=document.getElementById("voiceStatus");
+const voiceWave=document.getElementById("voiceWave");
+
+function setStatus(message){
+  voiceStatus.textContent="● "+message;
+}
+function stopSpeech(){
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+  }
+  voiceWave.classList.remove("playing");
+  setStatus("ASSISTANT READY");
+}
+function chooseVoice(lang){
+  if(!("speechSynthesis" in window))return null;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred={
+    en:["en-IN","en-GB","en-US"],
+    hi:["hi-IN","hi"],
+    mix:["hi-IN","en-IN","en-US"]
+  }[lang]||["en-IN"];
+  for(const code of preferred){
+    const found=voices.find(v=>v.lang.toLowerCase()===code.toLowerCase());
+    if(found)return found;
+  }
+  const prefix=lang==="hi"?"hi":lang==="en"?"en":"hi";
+  return voices.find(v=>v.lang.toLowerCase().startsWith(prefix))||voices[0]||null;
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    setStatus("SPEECH PLAYBACK NOT SUPPORTED");
+    return;
+  }
+  stopSpeech();
+  lastSpokenText=text;
+  const utterance=new SpeechSynthesisUtterance(text);
+  const voice=chooseVoice(currentLanguage);
+  if(voice)utterance.voice=voice;
+  utterance.lang=currentLanguage==="hi"?"hi-IN":
+    currentLanguage==="mix"?"hi-IN":"en-IN";
+  utterance.rate=0.91;
+  utterance.pitch=1;
+  utterance.volume=1;
+  utterance.onstart=()=>{
+    voiceWave.classList.add("playing");
+    setStatus("SPEAKING...");
+  };
+  utterance.onend=()=>{
+    voiceWave.classList.remove("playing");
+    setStatus("PRESENTATION COMPLETED");
+  };
+  utterance.onerror=()=>{
+    voiceWave.classList.remove("playing");
+    setStatus("VOICE PLAYBACK ERROR");
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+document.querySelectorAll(".lang").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    stopSpeech();
+    currentLanguage=btn.dataset.lang;
+    document.querySelectorAll(".lang").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    voiceText.textContent=speechText[currentLanguage];
+    setStatus("LANGUAGE CHANGED");
+  });
+});
+
+document.getElementById("speakBtn").addEventListener("click",()=>{
+  voiceText.textContent=speechText[currentLanguage];
+  speak(speechText[currentLanguage]);
+});
+document.getElementById("pauseBtn").addEventListener("click",()=>{
+  if("speechSynthesis" in window && window.speechSynthesis.speaking){
+    window.speechSynthesis.pause();
+    voiceWave.classList.remove("playing");
+    setStatus("PAUSED");
+  }
+});
+document.getElementById("resumeBtn").addEventListener("click",()=>{
+  if("speechSynthesis" in window){
+    window.speechSynthesis.resume();
+    voiceWave.classList.add("playing");
+    setStatus("SPEAKING...");
+  }
+});
+document.getElementById("stopBtn").addEventListener("click",stopSpeech);
+document.getElementById("replayBtn").addEventListener("click",()=>{
+  speak(lastSpokenText||speechText[currentLanguage]);
+});
+
+/* TITAN AI - SIMPLE QUESTION AND ANSWER */
+function answerQuestion(question){
+  const q=question.toLowerCase().trim();
+  const answers={
+    project:{
+      en:"Tech Titans is our team presenting a Road Safety Management project with three prevention concepts.",
+      hi:"टेक टाइटन्स हमारी टीम है। हम तीन सुरक्षा सिस्टम वाला रोड सेफ्टी प्रोजेक्ट प्रस्तुत कर रहे हैं।",
+      mix:"Tech Titans hamari team hai. Hum three prevention systems wala Road Safety Management project present kar rahe hain."
+    },
+    train:{
+      en:"Our automatic train safety concept detects obstacles near railway tracks and demonstrates a warning and braking response.",
+      hi:"हमारा ट्रेन सेफ्टी कॉन्सेप्ट रेलवे ट्रैक के पास रुकावट को पहचानकर चेतावनी और ब्रेकिंग रिस्पॉन्स दिखाता है।",
+      mix:"Hamara train safety concept track ke paas obstacle detect karke warning aur braking response demonstrate karta hai."
+    },
+    uturn:{
+      en:"Our smart U-turn prevention concept detects possible collision risks between vehicles near a U-turn and alerts road users.",
+      hi:"हमारा स्मार्ट यू टर्न सिस्टम गाड़ियों के बीच संभावित टक्कर के खतरे को पहचानकर चेतावनी देता है।",
+      mix:"Hamara smart U-turn system vehicles ke collision risk ko detect karke alert deta hai."
+    },
+    helmet:{
+      en:"Our smart helmet detection concept checks helmet status. Without a helmet, the bike model stays locked.",
+      hi:"हमारा स्मार्ट हेलमेट सिस्टम हेलमेट की जांच करता है। हेलमेट नहीं होने पर बाइक मॉडल लॉक रहता है।",
+      mix:"Hamara helmet detection system helmet check karta hai. Helmet detect nahi hone par bike model locked rehta hai."
+    },
+    captain:{
+      en:"The captain of Tech Titans is Ariz Hussain.",
+      hi:"टेक टाइटन्स के कप्तान आरिज हुसैन हैं।",
+      mix:"Tech Titans ke captain Ariz Hussain hain."
+    },
+    count:{
+      en:"Our project has three prevention systems and seven team members.",
+      hi:"हमारे प्रोजेक्ट में तीन सुरक्षा सिस्टम और सात टीम सदस्य हैं।",
+      mix:"Hamara project three prevention systems aur seven team members ka hai."
+    },
+    motto:{
+      en:"Our motto is Detect, Alert and Prevent.",
+      hi:"हमारा संदेश है पहचानो, चेतावनी दो और बचाव करो।",
+      mix:"Hamara motto hai Detect, Alert and Prevent."
+    }
+  };
+
+  let key="project";
+  if(/train|railway|track|animal/.test(q))key="train";
+  else if(/u.?turn|car|collision|accident/.test(q))key="uturn";
+  else if(/helmet|bike|motorcycle/.test(q))key="helmet";
+  else if(/captain|leader|lead/.test(q))key="captain";
+  else if(/how many|number|members|systems|three|seven/.test(q))key="count";
+  else if(/motto|message|slogan/.test(q))key="motto";
+
+  return answers[key][currentLanguage];
+}
+
+function askTitan(){
+  const input=document.getElementById("questionInput");
+  const question=input.value.trim();
+  if(!question){
+    voiceText.textContent="Please type a question first.";
+    setStatus("QUESTION REQUIRED");
+    return;
+  }
+  const answer=answerQuestion(question);
+  voiceText.textContent=answer;
+  speak(answer);
+  input.value="";
+}
+document.getElementById("askBtn").addEventListener("click",askTitan);
+document.getElementById("questionInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")askTitan();
+});
+
+/* VOICE RECOGNITION */
+const listenBtn=document.getElementById("listenBtn");
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+  const recognition=new SpeechRecognition();
+  recognition.interimResults=false;
+  recognition.continuous=false;
+
+  listenBtn.addEventListener("click",()=>{
+    stopSpeech();
+    recognition.lang=currentLanguage==="hi"?"hi-IN":
+      currentLanguage==="mix"?"hi-IN":"en-IN";
+    try{
+      recognition.start();
+      setStatus("LISTENING FOR YOUR QUESTION...");
+    }catch(error){
+      setStatus("MICROPHONE IS ALREADY ACTIVE");
+    }
+  });
+
+  recognition.onresult=e=>{
+    const transcript=e.results[0][0].transcript;
+    document.getElementById("questionInput").value=transcript;
+    setStatus("QUESTION RECEIVED");
+    askTitan();
+  };
+  recognition.onerror=e=>{
+    setStatus(e.error==="not-allowed"?"MICROPHONE PERMISSION DENIED":"VOICE RECOGNITION ERROR");
+  };
+  recognition.onend=()=>{
+    if(voiceStatus.textContent.includes("LISTENING")){
+      setStatus("ASSISTANT READY");
+    }
+  };
+}else{
+  listenBtn.addEventListener("click",()=>{
+    setStatus("VOICE RECOGNITION NOT SUPPORTED - USE CHROME");
+  });
+}
+
+/* RATINGS */
+let selectedStars=0;
+let ratings=[];
+try{
+  ratings=JSON.parse(localStorage.getItem("techTitansRatings")||"[]");
+  if(!Array.isArray(ratings))ratings=[];
+}catch(error){ratings=[]}
+
+const starButtons=document.querySelectorAll(".star");
+starButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedStars=Number(button.dataset.star);
+    starButtons.forEach(star=>{
+      star.classList.toggle("active",Number(star.dataset.star)<=selectedStars);
+    });
+  });
+});
+
+function saveRatings(){
+  try{
+    localStorage.setItem("techTitansRatings",JSON.stringify(ratings));
+  }catch(error){
+    document.getElementById("formMessage").textContent="Unable to save in this browser.";
+  }
+}
+
+document.getElementById("ratingForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("visitorName").value.trim();
+  const role=document.getElementById("visitorRole").value;
+  const feedback=document.getElementById("visitorFeedback").value.trim();
+
+  if(!name||!role||selectedStars===0){
+    document.getElementById("formMessage").textContent="Please enter your name, category and star rating.";
+    return;
+  }
+
+  ratings.unshift({
+    name,role,stars:selectedStars,feedback,
+    date:new Date().toLocaleDateString()
+  });
+  saveRatings();
+  document.getElementById("ratingForm").reset();
+  selectedStars=0;
+  starButtons.forEach(s=>s.classList.remove("active"));
+  document.getElementById("formMessage").textContent="Thank you! Your rating has been saved.";
+  renderRatings();
+});
+
+function renderRatings(){
+  const list=document.getElementById("ratingList");
+  const search=document.getElementById("searchRatings").value.toLowerCase();
+  const filter=document.getElementById("filterRatings").value;
+
+  const average=ratings.length?
+    ratings.reduce((sum,r)=>sum+r.stars,0)/ratings.length:0;
+  document.getElementById("averageRating").textContent=average.toFixed(1);
+  document.getElementById("totalRatings").textContent=ratings.length;
+  document.getElementById("fiveStar").textContent=ratings.filter(r=>r.stars===5).length;
+
+  const filtered=ratings.filter(r=>
+    (filter==="All"||r.role===filter)&&
+    (r.name.toLowerCase().includes(search)||
+     r.feedback.toLowerCase().includes(search))
+  );
+
+  list.replaceChildren();
+
+  if(!filtered.length){
+    const empty=document.createElement("div");
+    empty.className="rating-empty";
+    empty.textContent=ratings.length?"No matching feedback found.":"No ratings submitted yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(r=>{
+    const item=document.createElement("div");
+    item.className="rating-item";
+
+    const title=document.createElement("strong");
+    title.textContent=r.name+"  ";
+
+    const role=document.createElement("small");
+    role.textContent="("+r.role+")";
+
+    const date=document.createElement("small");
+    date.textContent=" • "+r.date;
+
+    const stars=document.createElement("div");
+    stars.style.color="#ffd779";
+    stars.style.marginTop="5px";
+    stars.textContent="★".repeat(r.stars)+"☆".repeat(5-r.stars);
+
+    const feedback=document.createElement("p");
+    feedback.textContent=r.feedback||"No written feedback.";
+
+    item.append(title,role,date,stars,feedback);
+    list.appendChild(item);
+  });
+}
+document.getElementById("searchRatings").addEventListener("input",renderRatings);
+document.getElementById("filterRatings").addEventListener("change",renderRatings);
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  if(!ratings.length){
+    alert("There are no ratings to export yet.");
+    return;
+  }
+  const rows=[
+    ["Name","Category","Rating","Feedback","Date"],
+    ...ratings.map(r=>[r.name,r.role,r.stars,r.feedback,r.date])
+  ];
+  const csv=rows.map(row=>
+    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="tech-titans-ratings.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+renderRatings();
+</script>
+</body>
+</html>
